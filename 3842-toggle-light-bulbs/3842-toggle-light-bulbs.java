@@ -1,17 +1,28 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        var mpp = new HashMap<Integer, Integer>();
-
-        for(int i : bulbs){
-            mpp.put(i, mpp.getOrDefault(i, 0) + 1);
-        }
         var list = new ArrayList<Integer>();
-        for(var it : mpp.entrySet()){
-            if(it.getValue() % 2 != 0){
-                list.add(it.getKey());
+
+        // var mpp = new HashMap<Integer, Integer>();
+        // for(int i : bulbs){
+        //     mpp.put(i, mpp.getOrDefault(i, 0) + 1);
+        // }
+        // for(var it : mpp.entrySet()){
+        //     if(it.getValue() % 2 != 0){
+        //         list.add(it.getKey());
+        //     }
+        // }
+        // Collections.sort(list);
+        // return list;
+
+        boolean []isHave = new boolean[101];
+        for(int bulb : bulbs){
+            isHave[bulb] = !isHave[bulb];
+        }
+        for(int i=1; i<=100; i++){
+            if(isHave[i]){
+                list.add(i);
             }
         }
-        Collections.sort(list);
         return list;
     }
 }
